@@ -95,4 +95,17 @@ As you can see, the `ObjectDiffer` can handle any kind of object regardless of i
 
 ## Visitors
 
-… 
+The `Node` interface provides the `void visit(Visitor)` method. As unremarkable as it looks, it is the most powerful tool, in order to build impressive programs like activity stream generators or automatic conflict resolvers. The `Visitor` interface looks like this:
+
+	public interface Visitor
+	{
+		void accept(Node difference, final Visit visit);
+	}
+
+Once you invoke the `visit` method on any node, it will traverse the whole node graph and pass the visitor to all its children, which will do the same, until every `Node` has been visited. But what exactly can we do with a node?
+
+A node contains everything you need, in order to decide how you want to treat it. It contains a state, which indicated whether the underlying property has been changed, removed, added, etc. It also provides accessors to `get`, `set` and `unset` the value on any object instance of the underlying type. And, of course, it knows its parent and child nodes.
+
+## Conclusion
+
+As you can see, the API really is very simple and getting started is a easy as adding a Maven dependency. However, the tree structure in combination with the visitor pattern allows for some very sophisticated uses.
