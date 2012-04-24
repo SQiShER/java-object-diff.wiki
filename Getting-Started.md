@@ -48,6 +48,51 @@ This will print the following output to the console:
 
 That’s great! It works just as expected. Unfortunately this example is pretty boring, considering that you could have gotten to the same result using the `equals` method of one of the Strings. So lets move on to a more complicated example.
 
-## Complex Objects
+## Advanced Example
 
-To do
+The following example uses classes from the [test package](https://github.com/SQiShER/java-object-diff/tree/master/src/test/java/de/danielbechler/diff/integration), in case you want to see their implementation details.
+
+Let us start with setting up a simple phone book:
+
+	final PhoneBook phoneBook = new PhoneBook("Breaking Bad");
+
+Now we add some contacts.
+
+	final Contact walterWhite = new Contact("Walter", "White");
+	walterWhite.setPhoneNumber("Home", new PhoneNumber("1", "505", "316-7871"));
+	walterWhite.setPhoneNumber("Work", new PhoneNumber("1", "505", "456-3788"));
+	phoneBook.addContact(walterWhite);
+
+	final Contact jessePinkman = new Contact("Jesse", "Pinkman");
+	jessePinkman.setPhoneNumber("Home", new PhoneNumber("1", "505", "234-4628"));
+	phoneBook.addContact(jessePinkman);
+
+In order to make some changes, we create a copy of the original phone book.
+
+	final PhoneBook modifiedPhoneBook = PhoneBook.from(phoneBook);
+
+The `from` method is a simple cloning factory. Now lets add middle names to our contacts:
+
+	modifiedPhoneBook.getContact("Jesse", "Pinkman").setMiddleName("Bruce");
+	modifiedPhoneBook.getContact("Walter", "White").setMiddleName("Hartwell");
+
+The setup is complete. Time to fire up the `ObjectDiffer`:
+
+	final ObjectDiffer objectDiffer = ObjectDifferFactory.getInstance();
+	final Node root = objectDiffer.compare(modifiedPhoneBook, phoneBook);
+
+To visualize the changes, we use the `PrintingVisitor` again.
+
+	final Node.Visitor visitor = new PrintingVisitor(modifiedPhoneBook, phoneBook);
+	root.visit(visitor);
+
+And it prints the expected result:
+
+	Property at path '/contacts/item[Walter White]/middleName' has been added => [ Hartwell ]
+	Property at path '/contacts/item[Jesse Pinkman]/middleName' has been added => [ Bruce ]
+
+As you can see, the `ObjectDiffer` can handle any kind of object regardless of its complexity. Of course there is much more to it, than just printing the changes. In order to unleash the full power of this framework, we need to take a look at the `Visitor` interface.
+
+## Visitors
+
+… 
