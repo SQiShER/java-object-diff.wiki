@@ -108,4 +108,4 @@ A node contains everything you need, in order to decide how you want to treat it
 
 ## Conclusion
 
-As you can see, the API really is very simple and getting started is a easy as adding a Maven dependency. However, the tree structure in combination with the visitor pattern allows for some very sophisticated uses.
+As you can see, the API really is very simple and getting started is a easy as adding a Maven dependency. However, the tree structure in combination with the visitor pattern allows for some very sophisticated uses. For more examples, please check out the [unit tests](https://github.com/SQiShER/java-object-diff/tree/master/src/test/java/de/danielbechler/diff).
