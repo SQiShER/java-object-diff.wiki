@@ -46,7 +46,7 @@ This will print the following output to the console:
 
 	Property at path '/' has been changed from [ World ] to [ Hello ]
 
-That’s great! It works just as expected. Unfortunately this example is pretty boring, considering that you could have gotten to the same result using the `equals` method of one of the Strings. So lets move on a more complicated example.
+That’s great! It works just as expected. Unfortunately this example is pretty boring, considering that you could have gotten to the same result using the `equals` method of one of the Strings. So lets move on to a more complicated example.
 
 ## Complex Objects
 
