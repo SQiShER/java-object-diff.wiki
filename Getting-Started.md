@@ -99,7 +99,7 @@ The `Node` interface provides the `void visit(Visitor)` method. As unremarkable 
 
 	public interface Visitor
 	{
-		void accept(Node difference, final Visit visit);
+		void accept(Node difference, Visit visit);
 	}
 
 Once you invoke the `visit` method on any node, it will traverse the whole node graph and pass the visitor to all its children, which will do the same, until every `Node` has been visited. But what exactly can we do with a node?
