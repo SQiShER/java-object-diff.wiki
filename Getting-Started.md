@@ -22,7 +22,7 @@
 			<version>0.8.1</version>
 		</dependency>
 
-3. Now you should be ready to go!
+3. Now you're ready to go!
 
 ## First Steps
 
