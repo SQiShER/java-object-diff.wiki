@@ -1,10 +1,9 @@
-
 1. In order to use this framework, you need to add this repository to your POM:
 
 		<repositories>
 			<repository>
-				<id>raw.github.com/SQiShER</id>
-				<url>https://raw.github.com/SQiShER/mvn-repos/master/releases/</url>
+				<id>maven.danielbechler.de</id>
+				<url>http://maven.danielbechler.de/repositories/releases/</url>
 				<snapshots>
 					<enabled>false</enabled>
 				</snapshots>
