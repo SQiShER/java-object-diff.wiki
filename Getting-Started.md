@@ -19,7 +19,7 @@
 		<dependency>
 			<groupId>de.danielbechler</groupId>
 			<artifactId>java-object-diff</artifactId>
-			<version>0.8.2</version>
+			<version>0.9</version>
 		</dependency>
 
 3. Now you're ready to go!
