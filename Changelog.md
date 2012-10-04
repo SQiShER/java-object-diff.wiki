@@ -1,0 +1,20 @@
+# 0.10
+
+## Bug Fixes
+
+- logback.xml is no longer included in the JAR file
+
+## Features
+
+- It is now possible to retrieve the property graph of added and removed nodes
+- Collections and Maps of different types can now be properly compared
+- Added configuration option to allow primitive default values to be treated like `null` objects or regular values
+
+## Improvements
+
+- Switched from JUnit to TestNG
+- Accessors now have a neat toString representation
+- Changed output format of printing visitors a little bit
+- The `ADDED` and `REMOVED` state of object nodes is now simply `null` based (default values won't be taken into account anymore)
+- Private constructors can now be accessed to determine the default values of primitive properties
+- Primitive types are now handled in a more intuitive way
