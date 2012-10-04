@@ -2,7 +2,7 @@
 
 ## Bug Fixes
 
-- logback.xml is no longer included in the JAR file
+- `logback.xml` is no longer included in the JAR file
 
 ## Features
 
