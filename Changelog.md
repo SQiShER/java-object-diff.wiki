@@ -1,16 +1,16 @@
-# 0.10
+## Version 0.10
 
-## Bug Fixes
+### Bug Fixes
 
 - `logback.xml` is no longer included in the JAR file
 
-## Features
+### Features
 
 - It is now possible to retrieve the property graph of added and removed nodes
 - Collections and Maps of different types can now be properly compared
 - Added configuration option to allow primitive default values to be treated like `null` objects or regular values
 
-## Improvements
+### Improvements
 
 - Switched from JUnit to TestNG
 - Accessors now have a neat toString representation
