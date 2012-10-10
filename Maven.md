@@ -1,23 +1,13 @@
-1. In order to use this framework, you need to add this repository to your POM:
-
-		<repositories>
-			<repository>
-				<id>maven.danielbechler.de</id>
-				<url>http://maven.danielbechler.de/repositories/releases/</url>
-				<snapshots>
-					<enabled>false</enabled>
-				</snapshots>
-			</repository>
-			…
-		</repositories>
-
-
-2. And then this dependency:
+1. In order to use this framework, all you need to do is to add this dependency to your POM:
 
 		<dependency>
 			<groupId>de.danielbechler</groupId>
 			<artifactId>java-object-diff</artifactId>
-			<version>0.10</version>
+			<version>0.10.1</version>
 		</dependency>
 
-3. That's it! Now you're ready to go!
+2. That's it! Now you're ready to go!
+
+## Dependency not found?
+
+It can take up to 2 hours after the release of a new version until it is actually mirrored to the Maven Central repository. So if it isn't available right away, please try again a few hours later. If after a couple of hours it's still not available, feel free to report the issue, so I can investigate.
