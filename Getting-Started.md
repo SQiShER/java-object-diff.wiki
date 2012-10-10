@@ -1,28 +1,4 @@
-## Maven Dependency
-
-1. First you need to add this repository to your POM:
-
-		<repositories>
-			<repository>
-				<id>maven.danielbechler.de</id>
-				<url>http://maven.danielbechler.de/repositories/releases/</url>
-				<snapshots>
-					<enabled>false</enabled>
-				</snapshots>
-			</repository>
-			…
-		</repositories>
-
-
-2. And then this dependency:
-
-		<dependency>
-			<groupId>de.danielbechler</groupId>
-			<artifactId>java-object-diff</artifactId>
-			<version>0.10</version>
-		</dependency>
-
-3. Now you're ready to go!
+Before we get started, you need to [add the dependency](https://github.com/SQiShER/java-object-diff/wiki/Maven) to your projects POM.
 
 ## First Steps
 
