@@ -1,3 +1,13 @@
+## Version 0.10.1 
+
+### Bug Fixes
+
+- Ignored properties will no longer be accessed (regression)
+
+### Improvements
+
+- Starting from this release `java-object-diff` will be available via Maven Central repository
+
 ## Version 0.10
 
 ### Bug Fixes
