@@ -1,4 +1,4 @@
-## Version 0.10.1 
+## Version 0.10.1 (10-Oct-2012)
 
 ### Bug Fixes
 
@@ -8,7 +8,7 @@
 
 - Starting from this release `java-object-diff` will be available via Maven Central repository
 
-## Version 0.10
+## Version 0.10 (04-Oct-2012)
 
 ### Bug Fixes
 
