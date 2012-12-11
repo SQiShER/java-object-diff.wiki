@@ -9,6 +9,7 @@
 - Major refactoring of most core classes to allow for better extendability and testability
 - Increased test coverage
 - Added some more code examples
+- Upgraded to latest versions of SLF4J, Mockito and TestNG
 
 ## Version 0.10.1 (10-Oct-2012)
 
