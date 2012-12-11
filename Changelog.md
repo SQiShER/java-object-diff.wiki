@@ -2,7 +2,7 @@
 
 ### Bug Fixes
 
-- Fixed a bug that caused `Maps` and `Collections` to be improperly compared in case they were configured to use the equals only comparison strategy
+- Fixed a [bug](https://github.com/SQiShER/java-object-diff/issues/43) that caused `Maps` and `Collections` to be improperly compared in case they were configured to use the equals only comparison strategy
 
 ### Improvements
 
