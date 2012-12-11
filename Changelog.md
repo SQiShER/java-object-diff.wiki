@@ -1,3 +1,15 @@
+## Version 0.10.2 (11-Dec-2012)
+
+### Bug Fixes
+
+- Fixed a bug that caused `Maps` and `Collections` to be improperly compared in case they were configured to use the equals only comparison strategy
+
+### Improvements
+
+- Major refactoring of most core classes to allow for better extendability and testability
+- Increased test coverage
+- Added some more code examples
+
 ## Version 0.10.1 (10-Oct-2012)
 
 ### Bug Fixes
