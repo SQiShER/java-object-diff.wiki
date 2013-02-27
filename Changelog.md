@@ -1,3 +1,17 @@
+## Version 0.11 (27-Feb-2013)
+
+### Features
+
+- Added a method to `PropertyNode` to return all annotations of its accessor [[#46](https://github.com/SQiShER/java-object-diff/issues/46)]
+- Circular nodes now provide access to the node where the circle started [[#52](https://github.com/SQiShER/java-object-diff/issues/52)]
+- Allowed to configure the way circular references are detected. Objects can now either be matched as usual via equality operator or alternatively via equals method
+
+### Improvements
+
+- Added an [example](https://github.com/SQiShER/java-object-diff/blob/master/src/main/java/de/danielbechler/diff/example/CanonicalAccessorExample.java) to demonstrate the difference between `Node#get(Object)` and `Node#canonicalGet(Object)`
+- Lowered minimum required Java version from Java 6 to 5 [[#51](https://github.com/SQiShER/java-object-diff/issues/51)]
+- The library is now packaged in an OSGi-compliant way [[#53](https://github.com/SQiShER/java-object-diff/issues/53)]
+
 ## Version 0.10.2 (11-Dec-2012)
 
 ### Bug Fixes
