@@ -1,3 +1,13 @@
+## Version 0.11.1 (10-May-2013)
+
+### Bug Fixes
+
+- Fixed Java 5 incompatibility (replaced `Deque` with `LinkedList`)
+
+### Improvements
+
+- Added Maven Plugin to verify Java 5 API compatibility
+
 ## Version 0.11 (27-Feb-2013)
 
 ### Features
