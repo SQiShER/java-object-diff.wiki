@@ -2,11 +2,11 @@
 
 ### Features
 
-- The signature of compared objects is now determined at runtime whenever possible. The signature of bean property values used to simply be the one of its getters return type. The object differ now does its best to determine the most specific **shared** object type. It does this like so:
+* The signature of compared objects is now determined at runtime whenever possible. The signature of bean property values used to simply be the one of its getters return type. The object differ now does its best to determine the most specific **shared** object type. It does this like so:
 
-	1. If the object types of base and working are the same, the signature of this type will be used for introspection.
-	2. If the object types of base and working are different, the signature of their closest shared superclass will be used.
-	3. If no shared superclass could be found, it falls back the the declared return type of the objects property getter.
+	* If the object types of base and working are the same, the signature of this type will be used for introspection.
+	* If the object types of base and working are different, the signature of their closest shared superclass will be used.
+	* If no shared superclass could be found, it falls back the the declared return type of the objects property getter.
 	
 	The runtime type analysis will not consider shared interfaces, so the only way to diff exclusively against interface signatures, is to cause the type lookup to fall through to (3). Currently I'm not sure if it needs to be possible to force the object differ to always use the declared type. If you think it does or this new behavior causes you any trouble, please let me know.
 
