@@ -1,4 +1,4 @@
-# (WORK IN PROGRESS) Specification for diffing and merging of Lists
+# (WORK IN PROGRESS)
 
 * Given an Object Differ
 	* when comparing BASE(`[a, b]`) to WORKING(`[b, a]`)
