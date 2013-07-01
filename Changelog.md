@@ -2,7 +2,7 @@
 
 ### Features
 
-* The signature of compared objects is now determined at runtime whenever possible. The signature of bean property values used to simply be the one of its getters return type. The object differ now does its best to determine the most specific **shared** object type. It does this like so:
+* [[#66](https://github.com/SQiShER/java-object-diff/issues/66)] The signature of compared objects is now determined at runtime whenever possible. The signature of bean property values used to simply be the one of its getters return type. The object differ now does its best to determine the most specific **shared** object type. It does this like so:
 
 	* If the object types of base and working are the same, the signature of this type will be used for introspection. (1)
 	* If the object types of base and working are different, the signature of their closest shared superclass will be used. (2)
