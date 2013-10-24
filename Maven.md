@@ -3,7 +3,7 @@
 		<dependency>
 			<groupId>de.danielbechler</groupId>
 			<artifactId>java-object-diff</artifactId>
-			<version>0.13</version>
+			<version>0.13.1</version>
 		</dependency>
 
 2. That's it! Now you're ready to go!
