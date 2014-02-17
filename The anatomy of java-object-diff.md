@@ -37,26 +37,30 @@ In combination with categories this allows to define sub-sets of properties, in 
 Allows to configure the way objects are compared. Sometimes introspection is just not the way to go. Let it be for performance reasons or simply because the object doesn't expose any useful properties. In those cases it's possible to define alternative comparison strategies, like using the equals method, a comparator or even a custom strategy. These settings can be made for specific nodes or entire types.
 
 #### CategoryConfiguration
-TODO
 
-## de.danielbechler.diff.ObjectDiffer
+Allows to assign custom categories (or tags) to entire types or selected elements and properties. These categories come in very handy, when combined with the `InclusionConfiguration`. They make it very easy to limit the comparison to a specific subset of the object graph.
 
-Not much to say here. It is created by the `ObjectDifferBuilder`, takes two objects to compare and eventually returns a `DiffNode` containing the entire object graph. It is thread-safe and can be safely reused.
+## ObjectDiffer
 
-## de.danielbechler.diff.DiffNode
+The `ObjectDiffer` is created by the `ObjectDifferBuilder`. It takes two objects to compare and eventually returns a `DiffNode` representing the entire object graph. It is thread-safe and can be reused. 
 
-* Center-piece
-* Represents the object graph
-* Holds all informations about a change
-* Can be used to access values
-* Can be located via NodePath
-* Can be traversed via Visitor
-* Can be queried for change information
-* Exposes additional information about bean properties
-	* Annotations, Type, ...
+The objects given to the `ObjectDiffer` are called _working_ and _base_, where _working_ is considered to be a modified version of _base_. There is actually no technical reason for this. The `ObjectDiffer` doesn't care how the objects relate to each other. They could actually be two completely different objects that never shared a mutual history. The reason for the naming is simply to make it easier to express changes by using words like "added" and "removed".
+
+## DiffNode
+
+`DiffNodes` are used to build a directed graph representing every element (bean properties, collection items, map entries, etc.) of the compared objects. Each `DiffNode` can be queried for information on how the working version differs from the base.
+
+Every `DiffNode` has exactly one parent and any number of child nodes. The only one that doesn't need or has a parent is the **root node**, which is the one returned by the `ObjectDiffer`. This node simply represents the compared objects themselve.
+
+`DiffNodes` also provide methods to read and write the elements they represent from and to any object that resembles the type of the compared object. This is useful for reading the values from the working and base object to visualize changes or to merge non-conflicting changes on concurrent database updates.
+
+Due to the fact that `DiffNodes` form a tree structure, each node has its own unique path. That allows it to easily collect selected information from the object graph. `DiffNodes` can be queried for their `NodePath` and many of the configuration APIs use it to attach metadata or inclusion rules to selected nodes.
+
+Of course, it is not always possible or desirable to hard-code knowledge about the structure of the object graph into your software. In those cases it is also possible to use visitors to traverse the object graph and collect information about changes programmatically. Read more about that in the next chapter.
 
 ## de.danielbechler.diff.DiffNode.Visitor
 TODO
+
 ## de.danielbechler.diff.NodePath
 TODO
 ## de.danielbechler.diff.Element
