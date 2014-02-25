@@ -69,10 +69,9 @@ _java-object-diff_ comes with a bunch of visitors that do a variety of things. B
 It is **highly encouraged** to do all the processing of the object graph via `Visitors` as it is the most flexible, reliable and maintainable way for traversing `DiffNodes`.
 
 ## de.danielbechler.diff.NodePath
+
 TODO
+
 ## de.danielbechler.diff.Element
-TODO
-## de.danielbechler.diff.Accessor
-TODO
-## de.danielbechler.diff.Instances
+
 TODO
