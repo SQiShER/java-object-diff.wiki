@@ -56,10 +56,17 @@ Every `DiffNode` has exactly one parent and any number of child nodes. The only 
 
 Due to the fact that `DiffNodes` form a tree structure, each node has its own unique path. That allows it to easily collect selected information from the object graph. `DiffNodes` can be queried for their `NodePath` and many of the configuration APIs use it to attach metadata or inclusion rules to selected nodes.
 
-Of course, it is not always possible or desirable to hard-code knowledge about the structure of the object graph into your software. In those cases it is also possible to use visitors to traverse the object graph and collect information about changes programmatically. Read more about that in the next chapter.
+Of course, it is not always possible or desirable to hard-code knowledge about the structure of the object graph into your software. In those cases it is also possible to use visitors to traverse the object graph and collect information about changes programmatically. But more about that in the next chapter.
 
-## de.danielbechler.diff.DiffNode.Visitor
-TODO
+## DiffNode.Visitor
+
+The simplistic `Visitor` inteface allows to implement very powerful logic to transform the `DiffNode` graph into any representation needed. By passing a visitor to the `visit` or `visitChildren` method of a `DiffNode`, one can decide whether it should be exclusively applied to the single node or also recursively to all its children.
+
+Every encountered `DiffNode` will be passed to the `Visitor` along with a `Visit` object. The diff information and the accessor methods of the node allow the visitor to query and change the values of the base and working object (or any other instance of the same object type) - as long as the visitor has access to those objects. Once the visitor has fulfilled its purpose it can either stop the traversal altogether or just prevent it for the children of the current node by calling `stop()` or `dontGoDeeper()` on the `Visit` object.
+
+_java-object-diff_ comes with a bunch of visitors that do a variety of things. Be it simply printing the differences between base and working; locating nodes with a specific category or even merging the differences between diffed versions into an even newer head version. However, these visitors merely serve as examples since probably none of them will fit your use-case as good as your own custom implementation could.
+
+It is **highly encouraged** to do all the processing of the object graph via `Visitors` as it is the most flexible, reliable and maintainable way for traversing `DiffNodes`.
 
 ## de.danielbechler.diff.NodePath
 TODO
