@@ -66,7 +66,7 @@ Every encountered `DiffNode` will be passed to the `Visitor` along with a `Visit
 
 _java-object-diff_ comes with a bunch of visitors that do a variety of things. Be it simply printing the differences between base and working; locating nodes with a specific category or even merging the differences between diffed versions into an even newer head version. However, these visitors merely serve as examples since probably none of them will fit your use-case as good as your own custom implementation could.
 
-It is **highly encouraged** to do all the processing of the object graph via `Visitors` as it is the most flexible, reliable and maintainable way for traversing `DiffNodes`.
+It is **highly encouraged** to do all the processing of the object graph via `Visitors` as it is the most flexible, reliable and maintainable way.
 
 ## de.danielbechler.diff.NodePath
 
