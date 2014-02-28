@@ -68,10 +68,14 @@ _java-object-diff_ comes with a bunch of visitors that do a variety of things. B
 
 It is **highly encouraged** to do all the processing of the object graph via `Visitors` as it is the most flexible, reliable and maintainable way.
 
-## de.danielbechler.diff.NodePath
+## NodePath
 
-TODO
+Every `DiffNode` in the object graph has its unique path identifier - simply called the `NodePath`. Such a path is composed by a sequence of `Elements`. Each element describes how to transition from one object to the next. For example by getting an entry from a map or an item from a list or just by calling a simple property getter.
 
-## de.danielbechler.diff.Element
+A sequence of these actions describes one exact location in the object graph and therefore serves as the single best way to query specific nodes. There is also one special element that every NodePath needs to start with: the root element. It is used to reference the objects that have been passed to the compare method of the `ObjectDiffer`.
 
-TODO
+A `NodePath` can be created by calling one of its numerous static builder methods.
+
+# Conclusion
+
+Hopefully this brief overview over the most important classes and concepts of java-object-diff helps you getting the best out of this library. If you think something important is missing or if anything isn't as well explained as you'd hoped, please let me know!
