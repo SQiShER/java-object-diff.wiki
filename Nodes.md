@@ -2,32 +2,32 @@ Nodes represent a part of an object. This could be the object itself, one of its
 
 For example, let's say you have a Person class:
 
-```
-	public class Person
+```java
+public class Person
+{
+	private String firstName;
+	private String lastName;
+
+	public String getFirstName()
 	{
-		private String firstName;
-		private String lastName;
-
-		public String getFirstName()
-		{
-			return firstName;
-		}
-
-		public void setFirstName(final String firstName)
-		{
-			this.firstName = firstName;
-		}
-
-		public String getLastName()
-		{
-			return lastName;
-		}
-
-		public void setLastName(final String lastName)
-		{
-			this.lastName = lastName;
-		}
+		return firstName;
 	}
+
+	public void setFirstName(final String firstName)
+	{
+		this.firstName = firstName;
+	}
+
+	public String getLastName()
+	{
+		return lastName;
+	}
+
+	public void setLastName(final String lastName)
+	{
+		this.lastName = lastName;
+	}
+}
 ```
 
 If you compare two instances of this class like so:
