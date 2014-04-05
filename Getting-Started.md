@@ -4,13 +4,17 @@ Before we get started, you need to [add the dependency](https://github.com/SQiSh
 
 Now that you have the framework at hand, let’s have a look at the API. The most important class you need to know about is the `ObjectDifferFactory`. This is the one and only way to create new `ObjectDiffer` instances.
 
-	ObjectDiffer objectDiffer = ObjectDifferFactory.getInstance();
+```java
+ObjectDiffer objectDiffer = ObjectDifferFactory.getInstance();
+```
 
 Great, so there we have our `ObjectDiffer`. Now what? Let’s see what we can do with it! The only method you need to care about right now is `<T> Node compare(T, T)`. It will do all magic and return a root node, representing the objects, you passed as arguments. Lets test it out with simple `String`s.
 
-	final String working = "Hello";
-	final String base = "World";
-	final Node root = objectDiffer.compare(working, base);
+```java
+final String working = "Hello";
+final String base = "World";
+final Node root = objectDiffer.compare(working, base);
+```
 
 As you can see, we are thinking in terms of a working (or potentially modified) and its corresponding base version. Terms like `ADDED` or `REMOVED` will always relate to the working version.
 
