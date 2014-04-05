@@ -1,6 +1,6 @@
 1. In order to use this framework, all you need to do is to add this dependency to your POM:
 
-```xml
+  ```xml
 <dependency>
 	<groupId>de.danielbechler</groupId>
 	<artifactId>java-object-diff</artifactId>
