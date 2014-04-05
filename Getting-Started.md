@@ -20,11 +20,15 @@ As you can see, we are thinking in terms of a working (or potentially modified) 
 
 So how can we see, if the above code returns the expected result? It would be nice to simply print the entire `Node` hierarchy in a readable form. Fortunately, there is a `Visitor` for this:
 
-	root.visit(new PrintingVisitor(working, base));
+```java
+root.visit(new PrintingVisitor(working, base));
+```
 
 This will print the following output to the console:
 
-	Property at path '/' has been changed from [ World ] to [ Hello ]
+```
+Property at path '/' has been changed from [ World ] to [ Hello ]
+```
 
 That’s great! It works just as expected. Unfortunately this example is pretty boring, considering that you could have gotten to the same result using the `equals` method of one of the Strings. So lets move on to a more complicated example.
 
@@ -34,37 +38,49 @@ The following example uses classes from the [test package](https://github.com/SQ
 
 Let us start with setting up a simple phone book:
 
-	final PhoneBook phoneBook = new PhoneBook("Breaking Bad");
+```java
+final PhoneBook phoneBook = new PhoneBook("Breaking Bad");
+```
 
 Now we add some contacts.
 
-	final Contact walterWhite = new Contact("Walter", "White");
-	walterWhite.setPhoneNumber("Home", new PhoneNumber("1", "505", "316-7871"));
-	walterWhite.setPhoneNumber("Work", new PhoneNumber("1", "505", "456-3788"));
-	phoneBook.addContact(walterWhite);
+```java
+final Contact walterWhite = new Contact("Walter", "White");
+walterWhite.setPhoneNumber("Home", new PhoneNumber("1", "505", "316-7871"));
+walterWhite.setPhoneNumber("Work", new PhoneNumber("1", "505", "456-3788"));
+phoneBook.addContact(walterWhite);
 
-	final Contact jessePinkman = new Contact("Jesse", "Pinkman");
-	jessePinkman.setPhoneNumber("Home", new PhoneNumber("1", "505", "234-4628"));
-	phoneBook.addContact(jessePinkman);
+final Contact jessePinkman = new Contact("Jesse", "Pinkman");
+jessePinkman.setPhoneNumber("Home", new PhoneNumber("1", "505", "234-4628"));
+phoneBook.addContact(jessePinkman);
+```
 
 In order to make some changes, we create a copy of the original phone book.
 
-	final PhoneBook modifiedPhoneBook = PhoneBook.from(phoneBook);
+```java
+final PhoneBook modifiedPhoneBook = PhoneBook.from(phoneBook);
+```
 
 The `from` method is a simple cloning factory. Now lets add middle names to our contacts:
 
-	modifiedPhoneBook.getContact("Jesse", "Pinkman").setMiddleName("Bruce");
-	modifiedPhoneBook.getContact("Walter", "White").setMiddleName("Hartwell");
+```java
+modifiedPhoneBook.getContact("Jesse", "Pinkman").setMiddleName("Bruce");
+modifiedPhoneBook.getContact("Walter", "White").setMiddleName("Hartwell");
+```
 
 The setup is complete. Time to fire up the `ObjectDiffer`:
 
-	final ObjectDiffer objectDiffer = ObjectDifferFactory.getInstance();
-	final Node root = objectDiffer.compare(modifiedPhoneBook, phoneBook);
+```java
+final ObjectDiffer objectDiffer = ObjectDifferFactory.getInstance();
+final Node root = objectDiffer.compare(modifiedPhoneBook, phoneBook);
+```
 
 To visualize the changes, we use the `PrintingVisitor` again.
 
-	final Node.Visitor visitor = new PrintingVisitor(modifiedPhoneBook, phoneBook);
-	root.visit(visitor);
+```java
+final Node.Visitor visitor = new PrintingVisitor(modifiedPhoneBook, phoneBook);
+root.visit(visitor);
+```
 
 And it prints the expected result:
 
@@ -77,10 +93,12 @@ As you can see, the `ObjectDiffer` can handle any kind of object regardless of i
 
 The `Node` interface provides the `void visit(Visitor)` method. As unremarkable as it looks, it is the most powerful tool, in order to build impressive programs like activity stream generators or automatic conflict resolvers. The `Visitor` interface looks like this:
 
-	public interface Visitor
-	{
-		void accept(Node difference, Visit visit);
-	}
+```java
+public interface Visitor
+{
+	void accept(Node difference, Visit visit);
+}
+```
 
 Once you invoke the `visit` method on any node, it will traverse the whole node graph and pass the visitor to all its children, which will do the same, until every `Node` has been visited. But what exactly can we do with a node?
 
