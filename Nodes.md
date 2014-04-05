@@ -32,10 +32,10 @@ public class Person
 
 If you compare two instances of this class like so:
 
-```
-		final Person bruceWayne = new Person("Bruce", "Wayne");
-		final Person batman = new Person("Batman", null);
-		final Node rootNode = ObjectDifferFactory.getInstance().compare(batman, bruceWayne);
+```java
+final Person bruceWayne = new Person("Bruce", "Wayne");
+final Person batman = new Person("Batman", null);
+final Node rootNode = ObjectDifferFactory.getInstance().compare(batman, bruceWayne);
 ```
 
 The resulting node structure could be visualized somehow like this:
