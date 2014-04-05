@@ -1,10 +1,12 @@
 1. In order to use this framework, all you need to do is to add this dependency to your POM:
 
-		<dependency>
-			<groupId>de.danielbechler</groupId>
-			<artifactId>java-object-diff</artifactId>
-			<version>0.13.1</version>
-		</dependency>
+```xml
+<dependency>
+	<groupId>de.danielbechler</groupId>
+	<artifactId>java-object-diff</artifactId>
+	<version>0.13.1</version>
+</dependency>
+```
 
 2. That's it! Now you're ready to go!
 
