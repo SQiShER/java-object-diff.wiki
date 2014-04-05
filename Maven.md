@@ -2,9 +2,9 @@
 
   ```xml
 <dependency>
-	<groupId>de.danielbechler</groupId>
-	<artifactId>java-object-diff</artifactId>
-	<version>0.13.1</version>
+        <groupId>de.danielbechler</groupId>
+        <artifactId>java-object-diff</artifactId>
+        <version>0.13.1</version>
 </dependency>
 ```
 
