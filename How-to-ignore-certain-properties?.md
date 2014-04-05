@@ -4,7 +4,7 @@ There are two ways to ignore properties. The annotation approach is the preferre
 
 All you have to do, to ignore a certain property, is to add the ObjectDiffProperty annotation to its Getter:
 
-```
+```java
 @ObjectDiffProperty(ignore = true)
 public String getPassword()
 {
@@ -18,7 +18,7 @@ This is very convenient, since it guarantees, that the property will always be i
 
 In order to ignore via configuration, you need to build a property path pointing to the property you want to ignore and pass it to the `withoutProperty` method of the configuration:
 
-```
+```java
 final Configuration configuration = new Configuration();
 configuration.withoutProperty(PropertyPath.buildWith("password"));
 final Node node = ObjectDifferFactory.getInstance(configuration).compare(working, base);
