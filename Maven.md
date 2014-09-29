@@ -4,7 +4,7 @@
 <dependency>
         <groupId>de.danielbechler</groupId>
         <artifactId>java-object-diff</artifactId>
-        <version>0.13.1</version>
+        <version>0.90</version>
 </dependency>
 ```
 
