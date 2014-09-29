@@ -1,3 +1,7 @@
+**This article is a little outdated, as it refers to the versions prior to 0.90. The most important change is that the `ObjectDifferFactory` doesn't exist anymore and has been replaced with a more flexible `ObjectDifferBuilder`. I'll try to update this post as soon as I can. Until then please refer to the [Integration Tests](https://github.com/SQiShER/java-object-diff/tree/master/src/integration-test/java/de/danielbechler/diff) for some working examples.**
+
+***
+
 Before we get started, you need to [add the dependency](https://github.com/SQiShER/java-object-diff/wiki/Maven) to your projects POM.
 
 ## First Steps
