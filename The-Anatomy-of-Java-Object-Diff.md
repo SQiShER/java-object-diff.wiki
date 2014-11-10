@@ -1,5 +1,3 @@
-> Notice: This document describes the general design of the current master version (0.90.0-SNAPSHOT). That design differs vastly from the one of the current release version (0.13.1).
-
 ## ObjectDifferBuilder
 
 The `ObjectDifferBuilder` is the entry point of every diffing operation. It acts as a factory to get hold of an actual `ObjectDiffer` instance and exposes a powerful configuration API in order to customize its behavior to suit your needs.
